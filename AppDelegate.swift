@@ -1,5 +1,4 @@
 import AppKit
-import ScreenCaptureKit
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
@@ -18,26 +17,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         statusItem.menu = makeMenu()
     }
 
+    /// A visibilidade e o título dos itens são definidos em menuNeedsUpdate.
     private func makeMenu() -> NSMenu {
         let menu = NSMenu()
         menu.addItem(withTitle: "Selecionar região", action: #selector(selectRegion), keyEquivalent: "")
-        let toggle = NSMenuItem(title: "Ocultar janela", action: #selector(togglePreview), keyEquivalent: "h")
-        toggle.isHidden = !capture.isRunning
-        menu.addItem(toggle)
-        previewItem = toggle
-        let front = NSMenuItem(title: "Trazer janela para frente", action: #selector(bringPreviewToFront), keyEquivalent: "")
-        front.isHidden = !capture.isRunning
-        menu.addItem(front)
-        frontItem = front
-        let stop = NSMenuItem(title: "Parar compartilhamento", action: #selector(stopSharing), keyEquivalent: "")
-        stop.isEnabled = capture.isRunning
-        stop.isHidden = !capture.isRunning
-        menu.addItem(stop)
-        stopItem = stop
+        previewItem = menu.addItem(withTitle: "Ocultar janela", action: #selector(togglePreview), keyEquivalent: "h")
+        frontItem = menu.addItem(withTitle: "Trazer janela para frente", action: #selector(bringPreviewToFront), keyEquivalent: "")
+        stopItem = menu.addItem(withTitle: "Parar compartilhamento", action: #selector(stopSharing), keyEquivalent: "")
         let separator = NSMenuItem.separator()
-        separator.isHidden = !capture.isRunning
-        stopSeparator = separator
         menu.addItem(separator)
+        stopSeparator = separator
         menu.addItem(withTitle: "Sair", action: #selector(quit), keyEquivalent: "q")
         for item in menu.items { item.target = self }
         menu.delegate = self
@@ -46,9 +35,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func menuNeedsUpdate(_ menu: NSMenu) {
         previewItem?.isHidden = !capture.isRunning
-        frontItem?.isHidden = !capture.isPreviewShown
         previewItem?.title = capture.isPreviewShown ? "Ocultar janela" : "Mostrar janela"
-        stopItem?.isEnabled = capture.isRunning
+        frontItem?.isHidden = !capture.isPreviewShown
         stopItem?.isHidden = !capture.isRunning
         stopSeparator?.isHidden = !capture.isRunning
     }
