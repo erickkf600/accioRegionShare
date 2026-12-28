@@ -13,6 +13,6 @@
 	<key>LSMinimumSystemVersion</key><string>13.0</string>
 	<key>LSUIElement</key><true/>
 	<key>NSHighResolutionCapable</key><true/>
-	<key>NSScreenCaptureUsageDescription</key><string>O Screen Region Share captura a região escolhida para exibi-la em uma janela compartilhável.</string>
+	<key>NSScreenCaptureUsageDescription</key><string>O AccioRegionShare captura a região escolhida para exibi-la em uma janela compartilhável.</string>
 </dict>
 </plist>

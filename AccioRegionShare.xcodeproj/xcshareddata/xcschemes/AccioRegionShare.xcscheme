@@ -16,8 +16,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A10000000000000000000001"
-               BuildableName = "ScreenRegionShare.app"
-               ReferencedContainer = "container:ScreenRegionShare.xcodeproj">
+               BuildableName = "AccioRegionShare.app"
+               ReferencedContainer = "container:AccioRegionShare.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -45,8 +45,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A10000000000000000000001"
-            BuildableName = "ScreenRegionShare.app"
-            ReferencedContainer = "container:ScreenRegionShare.xcodeproj">
+            BuildableName = "AccioRegionShare.app"
+            ReferencedContainer = "container:AccioRegionShare.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -61,8 +61,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A10000000000000000000001"
-            BuildableName = "ScreenRegionShare.app"
-            ReferencedContainer = "container:ScreenRegionShare.xcodeproj">
+            BuildableName = "AccioRegionShare.app"
+            ReferencedContainer = "container:AccioRegionShare.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

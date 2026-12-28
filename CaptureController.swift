@@ -12,7 +12,7 @@ final class CaptureController: NSObject, SCStreamOutput, SCStreamDelegate {
     private var stream: SCStream?
     private var preview: PreviewWindow?
     private var startTask: Task<Void, Never>?
-    private let outputQueue = DispatchQueue(label: "com.yeldo.screenregionshare.frames", qos: .userInteractive)
+    private let outputQueue = DispatchQueue(label: "com.o.accioregionshare.frames", qos: .userInteractive)
     var isRunning: Bool { preview != nil }
     var isPreviewShown: Bool { preview?.isShown ?? false }
 

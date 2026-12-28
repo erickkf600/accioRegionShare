@@ -14,7 +14,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "viewfinder", accessibilityDescription: "Screen Region Share")
+        statusItem.button?.image = NSImage(systemSymbolName: "viewfinder", accessibilityDescription: "AccioRegionShare")
         statusItem.menu = makeMenu()
     }
 
@@ -99,7 +99,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             alert.runModal()
         case .permissionDenied:
             alert.messageText = "Permissão de Gravação da Tela necessária"
-            alert.informativeText = "Ative o Screen Region Share em Ajustes do Sistema > Privacidade e Segurança > Gravação da Tela e depois reabra o app. Se ele já aparece ativado, remova-o da lista (botão −) e permita novamente."
+            alert.informativeText = "Ative o AccioRegionShare em Ajustes do Sistema > Privacidade e Segurança > Gravação da Tela e depois reabra o app. Se ele já aparece ativado, remova-o da lista (botão −) e permita novamente."
             alert.addButton(withTitle: "Abrir Ajustes")
             alert.addButton(withTitle: "Reabrir app")
             alert.addButton(withTitle: "Cancelar")
